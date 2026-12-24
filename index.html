@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔎</text></svg>"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Hybrid RAG DSA Search Engine</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="hero-content">
+        <h1>Search 3700+ DSA Problems with Hybrid RAG</h1>
+        <p class="tagline">
+          Hybrid TF-IDF + Semantic Search + Cross-Encoder Reranking across
+          <img
+            src="assets/logos/codeforces.png"
+            alt="Codeforces"
+            class="platform-icon"
+          />
+          <img
+            src="assets/logos/leetcode.png"
+            alt="LeetCode"
+            class="platform-icon"
+          />
+        </p>
+      </div>
+
+      <form class="search-form" id="search-form">
+        <input
+          id="query-input"
+          class="query-input"
+          type="text"
+          placeholder="Describe a DSA problem or topic (e.g., shortest path in weighted graph)"
+          autocomplete="off"
+        />
+        <button type="submit" id="search-btn">Search</button>
+      </form>
+
+      <div class="controls-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="rerank-toggle" checked />
+          Cross-Encoder Reranking
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="debug-toggle" />
+          Show Retrieval Debug Info
+        </label>
+      </div>
+
+      <p class="cta">Type a natural-language topic, algorithm, or problem description above.</p>
+
+      <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+      <div id="status-banner" class="status-banner hidden"></div>
+
+      <section id="ai-section" class="ai-section hidden">
+        <div class="section-header">
+          <h2>AI-Generated Explanation</h2>
+          <span class="section-badge">Grounded in Retrieved Results</span>
+        </div>
+        <div id="ai-content" class="ai-content"></div>
+      </section>
+
+      <section id="results-section" class="results-section hidden">
+        <div class="section-header">
+          <h2>Retrieved Problems</h2>
+          <span id="retrieval-mode-badge" class="mode-badge"></span>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+
+      <section id="debug-section" class="debug-section hidden">
+        <h3>Retrieval Debug Details</h3>
+        <div id="debug-content" class="debug-content"></div>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: dsa-rag-python
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn rag.service:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+
+  - type: web
+    name: dsa-search-web
+    runtime: node
+    plan: free
+    buildCommand: PUPPETEER_SKIP_DOWNLOAD=true npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_RAG_URL
+        sync: false
+      - key: ENABLE_RERANKER
+        value: "false"
+      - key: ENABLE_GENERATION
+        value: "true"
+      - key: PYTHON_TIMEOUT_MS
+        value: "30000"
+      - key: PYTHON_GENERATE_TIMEOUT_MS
+        value: "45000"

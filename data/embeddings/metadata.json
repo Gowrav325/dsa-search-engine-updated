@@ -1,0 +1,11 @@
+{
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dim": 384,
+  "num_problems": 3738,
+  "normalized": true,
+  "dtype": "float32",
+  "batch_size": 64,
+  "seed": 42,
+  "corpus_sha256": "0651fd93a0be836f0b9d6f8520bfc499cd7369e8fa9d6c08f705b7d443a25eb3",
+  "generated_at": "2026-12-24T06:29:30.814768+00:00"
+}

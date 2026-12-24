@@ -1,0 +1,69 @@
+[
+  {"id": "q01", "topic": "arrays", "query": "find contiguous subarray with the largest sum", "relevance": {"leetcode:maximum-subarray": 3, "codeforces:2107_C": 2}},
+  {"id": "q02", "topic": "arrays", "query": "merge overlapping intervals in an array", "relevance": {"leetcode:merge-intervals": 3, "leetcode:non-overlapping-intervals": 2}},
+  {"id": "q03", "topic": "arrays", "query": "product of all elements except self without division", "relevance": {"leetcode:product-of-array-except-self": 3}},
+
+  {"id": "q04", "topic": "strings", "query": "find the longest palindromic substring in a string", "relevance": {"leetcode:longest-palindromic-substring": 3, "leetcode:valid-palindrome": 1}},
+  {"id": "q05", "topic": "strings", "query": "check if two strings are anagrams of each other", "relevance": {"leetcode:valid-anagram": 3, "leetcode:group-anagrams": 2}},
+  {"id": "q06", "topic": "strings", "query": "longest common prefix string amongst an array of strings", "relevance": {"leetcode:longest-common-prefix": 3}},
+
+  {"id": "q07", "topic": "hash_maps", "query": "find two numbers in an array that add up to a target", "relevance": {"leetcode:two-sum": 3, "leetcode:two-sum-ii-input-array-is-sorted": 2}},
+  {"id": "q08", "topic": "hash_maps", "query": "group strings that are anagrams together", "relevance": {"leetcode:group-anagrams": 3, "leetcode:valid-anagram": 1}},
+  {"id": "q09", "topic": "hash_maps", "query": "count total number of continuous subarrays whose sum equals k", "relevance": {"leetcode:subarray-sum-equals-k": 3}},
+
+  {"id": "q10", "topic": "sliding_window", "query": "longest substring without repeating characters", "relevance": {"leetcode:longest-substring-without-repeating-characters": 3}},
+  {"id": "q11", "topic": "sliding_window", "query": "minimum window substring containing all characters of another string", "relevance": {"leetcode:minimum-window-substring": 3}},
+  {"id": "q12", "topic": "sliding_window", "query": "maximum element in every sliding window of size k", "relevance": {"leetcode:sliding-window-maximum": 3}},
+
+  {"id": "q13", "topic": "two_pointers", "query": "find two lines that together with x axis form container holding most water", "relevance": {"leetcode:container-with-most-water": 3, "leetcode:trapping-rain-water": 1}},
+  {"id": "q14", "topic": "two_pointers", "query": "find all unique triplets in array that sum to zero", "relevance": {"leetcode:3sum": 3, "leetcode:3sum-closest": 2}},
+  {"id": "q15", "topic": "two_pointers", "query": "compute how much rain water can be trapped between elevation bars", "relevance": {"leetcode:trapping-rain-water": 3, "leetcode:container-with-most-water": 1}},
+
+  {"id": "q16", "topic": "binary_search", "query": "search target value in a rotated sorted array", "relevance": {"leetcode:search-in-rotated-sorted-array": 3, "leetcode:find-minimum-in-rotated-sorted-array": 2}},
+  {"id": "q17", "topic": "binary_search", "query": "find median of two sorted arrays in logarithmic time", "relevance": {"leetcode:median-of-two-sorted-arrays": 3}},
+  {"id": "q18", "topic": "binary_search", "query": "minimum eating speed to finish all banana piles within h hours", "relevance": {"leetcode:koko-eating-bananas": 3, "leetcode:binary-search": 1}},
+
+  {"id": "q19", "topic": "linked_lists", "query": "reverse a singly linked list", "relevance": {"leetcode:reverse-linked-list": 3}},
+  {"id": "q20", "topic": "linked_lists", "query": "merge two sorted linked lists into one sorted list", "relevance": {"leetcode:merge-two-sorted-lists": 3, "leetcode:merge-k-sorted-lists": 2}},
+  {"id": "q21", "topic": "linked_lists", "query": "detect if a linked list has a cycle in it", "relevance": {"leetcode:linked-list-cycle": 3}},
+
+  {"id": "q22", "topic": "trees", "query": "level order traversal of binary tree nodes", "relevance": {"leetcode:binary-tree-level-order-traversal": 3}},
+  {"id": "q23", "topic": "trees", "query": "check if a binary tree is a valid binary search tree", "relevance": {"leetcode:validate-binary-search-tree": 3}},
+  {"id": "q24", "topic": "trees", "query": "find lowest common ancestor of two nodes in a binary tree", "relevance": {"leetcode:lowest-common-ancestor-of-a-binary-tree": 3}},
+
+  {"id": "q25", "topic": "graphs", "query": "count number of islands in a 2d grid of land and water", "relevance": {"leetcode:number-of-islands": 3, "leetcode:flood-fill": 1}},
+  {"id": "q26", "topic": "graphs", "query": "determine if you can finish all courses given prerequisites topological sort", "relevance": {"leetcode:course-schedule": 3, "leetcode:course-schedule-ii": 3}},
+  {"id": "q27", "topic": "graphs", "query": "return a deep copy clone of an undirected connected graph", "relevance": {"leetcode:clone-graph": 3}},
+
+  {"id": "q28", "topic": "bfs_dfs", "query": "shortest transformation sequence from begin word to end word", "relevance": {"leetcode:word-ladder": 3}},
+  {"id": "q29", "topic": "bfs_dfs", "query": "minimum minutes until no fresh orange remains when rotten oranges spread", "relevance": {"leetcode:rotting-oranges": 3}},
+  {"id": "q30", "topic": "bfs_dfs", "query": "capture surrounded regions of O on a board using dfs or bfs", "relevance": {"leetcode:surrounded-regions": 3, "leetcode:number-of-islands": 1}},
+
+  {"id": "q31", "topic": "shortest_paths", "query": "time for all nodes in weighted directed graph to receive network signal dijkstra", "relevance": {"leetcode:network-delay-time": 3, "leetcode:cheapest-flights-within-k-stops": 1}},
+  {"id": "q32", "topic": "shortest_paths", "query": "cheapest price flight route with at most k stops", "relevance": {"leetcode:cheapest-flights-within-k-stops": 3, "leetcode:network-delay-time": 1}},
+  {"id": "q33", "topic": "shortest_paths", "query": "shortest clear path in a binary matrix from top left to bottom right", "relevance": {"leetcode:shortest-path-in-binary-matrix": 3}},
+
+  {"id": "q34", "topic": "dp", "query": "fewest number of coins needed to make up an amount", "relevance": {"leetcode:coin-change": 3}},
+  {"id": "q35", "topic": "dp", "query": "length of longest strictly increasing subsequence in an array", "relevance": {"leetcode:longest-increasing-subsequence": 3}},
+  {"id": "q36", "topic": "dp", "query": "minimum number of operations to convert one string to another edit distance", "relevance": {"leetcode:edit-distance": 3}},
+
+  {"id": "q37", "topic": "greedy", "query": "determine if you can reach the last index jumping from array positions", "relevance": {"leetcode:jump-game": 3, "leetcode:jump-game-ii": 2}},
+  {"id": "q38", "topic": "greedy", "query": "circular route gas station starting index to complete circuit", "relevance": {"leetcode:gas-station": 3}},
+  {"id": "q39", "topic": "greedy", "query": "minimum number of intervals to remove to make rest non overlapping", "relevance": {"leetcode:non-overlapping-intervals": 3, "leetcode:merge-intervals": 1}},
+
+  {"id": "q40", "topic": "heaps", "query": "find the kth largest element in an unsorted array", "relevance": {"leetcode:kth-largest-element-in-an-array": 3}},
+  {"id": "q41", "topic": "heaps", "query": "merge k sorted linked lists into one sorted list", "relevance": {"leetcode:merge-k-sorted-lists": 3, "leetcode:merge-two-sorted-lists": 1}},
+  {"id": "q42", "topic": "heaps", "query": "find k most frequent elements in an integer array", "relevance": {"leetcode:top-k-frequent-elements": 3}},
+
+  {"id": "q43", "topic": "stacks_queues", "query": "check if string of brackets and parentheses is valid", "relevance": {"leetcode:valid-parentheses": 3}},
+  {"id": "q44", "topic": "stacks_queues", "query": "design a stack that supports push pop top and retrieving minimum in constant time", "relevance": {"leetcode:min-stack": 3}},
+  {"id": "q45", "topic": "stacks_queues", "query": "find area of largest rectangle in a histogram", "relevance": {"leetcode:largest-rectangle-in-histogram": 3}},
+
+  {"id": "q46", "topic": "backtracking", "query": "place n queens on an n by n chessboard so no two attack each other", "relevance": {"leetcode:n-queens": 3}},
+  {"id": "q47", "topic": "backtracking", "query": "return all possible permutations of distinct integers", "relevance": {"leetcode:permutations": 3, "leetcode:subsets": 1}},
+  {"id": "q48", "topic": "backtracking", "query": "search if a word exists in a 2d character grid", "relevance": {"leetcode:word-search": 3}},
+
+  {"id": "q49", "topic": "segment_tree", "query": "range sum query with mutable array updates", "relevance": {"leetcode:range-sum-query-mutable": 3, "leetcode:range-sum-query-immutable": 2}},
+  {"id": "q50", "topic": "segment_tree", "query": "fenwick tree prefix sum queries and updates", "relevance": {"codeforces:1967_C": 3, "leetcode:range-sum-query-mutable": 2}},
+  {"id": "q51", "topic": "segment_tree", "query": "range minimum query on an array", "relevance": {"codeforces:1771_F": 3, "codeforces:1988_E": 2}}
+]

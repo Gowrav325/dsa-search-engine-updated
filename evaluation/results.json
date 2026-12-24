@@ -1,0 +1,60 @@
+{
+  "num_queries": 51,
+  "retrieval_comparison": {
+    "A_tfidf": {
+      "p5": 0.2235,
+      "p10": 0.1137,
+      "r10": 0.8333,
+      "mrr": 0.8971,
+      "ndcg10": 0.8619,
+      "latency_ms": 9.2913
+    },
+    "B_dense": {
+      "p5": 0.2353,
+      "p10": 0.1235,
+      "r10": 0.8824,
+      "mrr": 0.9222,
+      "ndcg10": 0.9095,
+      "latency_ms": 17.75
+    },
+    "C_hybrid_rrf": {
+      "p5": 0.2314,
+      "p10": 0.1235,
+      "r10": 0.8824,
+      "mrr": 0.9199,
+      "ndcg10": 0.8973,
+      "latency_ms": 27.1645
+    },
+    "D_hybrid_rerank": {
+      "p5": 0.2431,
+      "p10": 0.1255,
+      "r10": 0.8922,
+      "mrr": 0.8693,
+      "ndcg10": 0.8729,
+      "latency_ms": 2151.4652
+    }
+  },
+  "generation_validation_sample": [
+    {
+      "query_id": "q01",
+      "llm_configured": false,
+      "num_recommendations": 0,
+      "all_ids_valid": true,
+      "all_urls_valid": true
+    },
+    {
+      "query_id": "q02",
+      "llm_configured": false,
+      "num_recommendations": 0,
+      "all_ids_valid": true,
+      "all_urls_valid": true
+    },
+    {
+      "query_id": "q03",
+      "llm_configured": false,
+      "num_recommendations": 0,
+      "all_ids_valid": true,
+      "all_urls_valid": true
+    }
+  ]
+}
