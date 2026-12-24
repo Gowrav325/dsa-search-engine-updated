@@ -25,7 +25,8 @@ class _OnnxQueryEncoder:
         tok_path = hf_hub_download(model_name, "tokenizer.json")
 
         self.tokenizer = Tokenizer.from_file(tok_path)
-        self.tokenizer.enable_truncation(max_length=256)
+        if hasattr(self.tokenizer, "enable_truncation"):
+            self.tokenizer.enable_truncation(max_length=256)
 
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 1
@@ -37,14 +38,17 @@ class _OnnxQueryEncoder:
 
     def encode_query(self, query: str) -> np.ndarray:
         enc = self.tokenizer.encode(query)
-        input_ids = np.array([enc.ids], dtype=np.int64)
-        attention_mask = np.array([enc.attention_mask], dtype=np.int64)
+        ids = enc.ids[:256]
+        attn = enc.attention_mask[:256]
+        tids = enc.type_ids[:256]
+        input_ids = np.array([ids], dtype=np.int64)
+        attention_mask = np.array([attn], dtype=np.int64)
         inputs: dict[str, np.ndarray] = {
             "input_ids": input_ids,
             "attention_mask": attention_mask,
         }
         if "token_type_ids" in self.input_names:
-            inputs["token_type_ids"] = np.array([enc.type_ids], dtype=np.int64)
+            inputs["token_type_ids"] = np.array([tids], dtype=np.int64)
 
         token_emb = self.session.run(None, inputs)[0]
         mask = attention_mask[:, :, None].astype(np.float32)
