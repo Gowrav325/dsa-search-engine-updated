@@ -1,16 +1,84 @@
-"""Dense semantic retrieval using Sentence Transformers and cosine similarity."""
+"""Dense semantic retrieval using Sentence Transformers or lightweight ONNX Runtime."""
 
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 DEFAULT_EMBEDDINGS_DIR = Path("data/embeddings")
 DEFAULT_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+
+
+class _OnnxQueryEncoder:
+    """Lightweight ONNX Runtime query encoder matching SentenceTransformer output."""
+
+    def __init__(self, model_name: str) -> None:
+        import onnxruntime as ort
+        from huggingface_hub import hf_hub_download
+        from tokenizers import Tokenizer
+
+        model_path = hf_hub_download(model_name, "onnx/model.onnx")
+        tok_path = hf_hub_download(model_name, "tokenizer.json")
+
+        self.tokenizer = Tokenizer.from_file(tok_path)
+        self.tokenizer.enable_truncation(max_length=256)
+
+        opts = ort.SessionOptions()
+        opts.intra_op_num_threads = 1
+        opts.inter_op_num_threads = 1
+        self.session = ort.InferenceSession(
+            model_path, sess_options=opts, providers=["CPUExecutionProvider"]
+        )
+        self.input_names = {inp.name for inp in self.session.get_inputs()}
+
+    def encode_query(self, query: str) -> np.ndarray:
+        enc = self.tokenizer.encode(query)
+        input_ids = np.array([enc.ids], dtype=np.int64)
+        attention_mask = np.array([enc.attention_mask], dtype=np.int64)
+        inputs: dict[str, np.ndarray] = {
+            "input_ids": input_ids,
+            "attention_mask": attention_mask,
+        }
+        if "token_type_ids" in self.input_names:
+            inputs["token_type_ids"] = np.array([enc.type_ids], dtype=np.int64)
+
+        token_emb = self.session.run(None, inputs)[0]
+        mask = attention_mask[:, :, None].astype(np.float32)
+        pooled = (token_emb * mask).sum(axis=1) / np.clip(mask.sum(axis=1), 1e-9, None)
+        vec = pooled[0].astype(np.float32, copy=False)
+        norm = float(np.linalg.norm(vec)) or 1.0
+        return vec / norm
+
+
+class _SentenceTransformerQueryEncoder:
+    """Standard SentenceTransformer query encoder."""
+
+    def __init__(self, model_name: str) -> None:
+        from sentence_transformers import SentenceTransformer
+
+        self.model = SentenceTransformer(model_name)
+
+    def encode_query(self, query: str) -> np.ndarray:
+        return self.model.encode(
+            [query],
+            normalize_embeddings=True,
+            convert_to_numpy=True,
+        )[0].astype(np.float32, copy=False)
+
+
+def _create_encoder(model_name: str):
+    use_onnx = os.getenv("USE_ONNX_EMBEDDER", "").strip().lower() in ("1", "true", "yes")
+    if use_onnx:
+        return _OnnxQueryEncoder(model_name)
+    try:
+        import sentence_transformers  # noqa: F401
+        return _SentenceTransformerQueryEncoder(model_name)
+    except ImportError:
+        return _OnnxQueryEncoder(model_name)
 
 
 class SemanticSearchIndex:
@@ -46,7 +114,7 @@ class SemanticSearchIndex:
                 meta = json.load(f)
                 resolved_model = meta.get("model_name", DEFAULT_MODEL_NAME)
         self.model_name = resolved_model or DEFAULT_MODEL_NAME
-        self.model = SentenceTransformer(self.model_name)
+        self.encoder = _create_encoder(self.model_name)
 
     def search(self, query: str, top_k: int = 30) -> list[dict[str, Any]]:
         """Encode query and return top_k problems ranked by cosine similarity."""
@@ -54,11 +122,7 @@ class SemanticSearchIndex:
         if not clean_query or top_k <= 0:
             return []
 
-        query_vec = self.model.encode(
-            [clean_query],
-            normalize_embeddings=True,
-            convert_to_numpy=True,
-        )[0].astype(np.float32, copy=False)
+        query_vec = self.encoder.encode_query(clean_query)
 
         scores = self.embeddings @ query_vec
         k = min(top_k, len(self.problem_ids))

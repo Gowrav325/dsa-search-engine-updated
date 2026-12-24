@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from sentence_transformers import CrossEncoder
-
 DEFAULT_RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 
@@ -13,6 +11,8 @@ class CrossEncoderReranker:
     """Reranks candidate problems using a HuggingFace CrossEncoder."""
 
     def __init__(self, model_name: str = DEFAULT_RERANKER_MODEL) -> None:
+        from sentence_transformers import CrossEncoder
+
         self.model_name = model_name
         self.model = CrossEncoder(model_name)
 
