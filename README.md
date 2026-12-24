@@ -2,6 +2,13 @@
 
 A Hybrid Retrieval-Augmented Generation (RAG) search engine for Data Structures and Algorithms (DSA) problems across **LeetCode** and **Codeforces**, built on top of the existing Node.js/Express + Natural.js TF-IDF search engine.
 
+## Live Demo
+
+- **Web App:** [https://dsa-search-web.onrender.com](https://dsa-search-web.onrender.com)
+- **Python RAG Service Health:** [https://dsa-rag-python.onrender.com/health](https://dsa-rag-python.onrender.com/health)
+
+> *Note: Hosted on Render's free tier; the first request after 15 minutes of inactivity may take ~20–30 seconds to wake up.*
+
 ## Architecture
 
 1. **Sparse Retrieval (`retrieval/tfidf.js`)**: Preserves the original `natural` TF-IDF + cosine similarity pipeline mapped to stable problem IDs.
