@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -13,20 +14,87 @@ DEFAULT_EMBEDDINGS_DIR = Path("data/embeddings")
 DEFAULT_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 
+class _BertWordPieceTokenizer:
+    """Pure-Python BERT WordPiece tokenizer reading HuggingFace tokenizer.json."""
+
+    def __init__(self, tokenizer_json_path: str, max_length: int = 256) -> None:
+        with open(tokenizer_json_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        self.vocab: dict[str, int] = data["model"]["vocab"]
+        self.unk_token = data["model"].get("unk_token", "[UNK]")
+        self.unk_id = self.vocab.get(self.unk_token, 100)
+        self.cls_id = self.vocab.get("[CLS]", 101)
+        self.sep_id = self.vocab.get("[SEP]", 102)
+        self.prefix = data["model"].get("continuing_subword_prefix", "##")
+        self.max_input_chars = data["model"].get("max_input_chars_per_word", 100)
+        self.max_length = max_length
+
+    @staticmethod
+    def _is_punctuation(ch: str) -> bool:
+        cp = ord(ch)
+        if (33 <= cp <= 47) or (58 <= cp <= 64) or (91 <= cp <= 96) or (123 <= cp <= 126):
+            return True
+        return unicodedata.category(ch).startswith("P")
+
+    def _clean_and_split(self, text: str) -> list[str]:
+        text = text.lower()
+        text = unicodedata.normalize("NFD", text)
+        out: list[str] = []
+        for ch in text:
+            if unicodedata.category(ch) == "Mn":
+                continue
+            if ch.isspace() or ord(ch) in (0, 0xFFFD):
+                out.append(" ")
+            elif self._is_punctuation(ch):
+                out.append(f" {ch} ")
+            else:
+                out.append(ch)
+        return "".join(out).split()
+
+    def _wordpiece(self, token: str) -> list[int]:
+        if len(token) > self.max_input_chars:
+            return [self.unk_id]
+        ids: list[int] = []
+        start = 0
+        while start < len(token):
+            end = len(token)
+            cur_id = None
+            while start < end:
+                sub = token[start:end]
+                if start > 0:
+                    sub = self.prefix + sub
+                if sub in self.vocab:
+                    cur_id = self.vocab[sub]
+                    break
+                end -= 1
+            if cur_id is None:
+                return [self.unk_id]
+            ids.append(cur_id)
+            start = end
+        return ids
+
+    def encode_ids(self, text: str) -> tuple[list[int], list[int], list[int]]:
+        tokens: list[int] = []
+        for word in self._clean_and_split(text):
+            tokens.extend(self._wordpiece(word))
+        tokens = tokens[: self.max_length - 2]
+        ids = [self.cls_id] + tokens + [self.sep_id]
+        attn = [1] * len(ids)
+        tids = [0] * len(ids)
+        return ids, attn, tids
+
+
 class _OnnxQueryEncoder:
     """Lightweight ONNX Runtime query encoder matching SentenceTransformer output."""
 
     def __init__(self, model_name: str) -> None:
         import onnxruntime as ort
         from huggingface_hub import hf_hub_download
-        from tokenizers import Tokenizer
 
         model_path = hf_hub_download(model_name, "onnx/model.onnx")
         tok_path = hf_hub_download(model_name, "tokenizer.json")
 
-        self.tokenizer = Tokenizer.from_file(tok_path)
-        if hasattr(self.tokenizer, "enable_truncation"):
-            self.tokenizer.enable_truncation(max_length=256)
+        self.tokenizer = _BertWordPieceTokenizer(tok_path, max_length=256)
 
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = 1
@@ -37,10 +105,7 @@ class _OnnxQueryEncoder:
         self.input_names = {inp.name for inp in self.session.get_inputs()}
 
     def encode_query(self, query: str) -> np.ndarray:
-        enc = self.tokenizer.encode(query)
-        ids = enc.ids[:256]
-        attn = enc.attention_mask[:256]
-        tids = enc.type_ids[:256]
+        ids, attn, tids = self.tokenizer.encode_ids(query)
         input_ids = np.array([ids], dtype=np.int64)
         attention_mask = np.array([attn], dtype=np.int64)
         inputs: dict[str, np.ndarray] = {
